@@ -1,0 +1,158 @@
+/* 弹幕核心样式：透明背景、半透黑描边、单行不换行 */
+.danmu-item {
+  position: fixed !important;
+  background: transparent !important; /* 透明背景 */
+  /* color: #fff !important; */ /* 移除默认颜色，让JS设置的颜色生效 */
+  font-size: 24px !important; /* 字体大小适中 */
+  font-weight: 500 !important;
+  font-family: "Microsoft YaHei", sans-serif !important;
+  white-space: nowrap !important; /* 单行滚动 */
+  pointer-events: auto !important; /* 允许鼠标悬停 */
+  z-index: 2147483647 !important; /* 最大z-index值 */
+  will-change: transform !important; /* GPU加速，丝滑滚动 */
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8), /* 半透明黑色描边 */
+               -1px -1px 2px rgba(0, 0, 0, 0.8),
+               1px -1px 2px rgba(0, 0, 0, 0.8),
+               -1px 1px 2px rgba(0, 0, 0, 0.8) !important;
+  user-select: none !important; /* 禁止选中文本 */
+}
+
+/* 顶部弹幕样式 */
+.top-danmu {
+  position: fixed !important;
+  z-index: 2147483648 !important; /* 比滚动弹幕更高 */
+  animation: top-danmu-fade 3s ease-in-out forwards !important;
+  opacity: 1 !important; /* 确保可见 */
+  text-align: center !important;
+  font-weight: bold !important;
+  font-size: 28px !important;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.9) !important;
+}
+
+@keyframes top-danmu-fade {
+  0% { 
+    opacity: 0 !important; 
+    transform: translateX(-50%) translateY(-20px) !important; 
+  }
+  10% { 
+    opacity: 1 !important; 
+    transform: translateX(-50%) translateY(0) !important; 
+  }
+  90% { 
+    opacity: 1 !important; 
+    transform: translateX(-50%) translateY(0) !important; 
+  }
+  100% { 
+    opacity: 0 !important; 
+    transform: translateX(-50%) translateY(20px) !important; 
+  }
+}
+
+/* 滚动动画：从右到左匀速 */
+@keyframes danmu-scroll {
+  0% { transform: translateX(100vw); }
+  100% { transform: translateX(var(--scroll-distance)); }
+}
+
+/* 悬停暂停动画 */
+.danmu-item:hover {
+  animation-play-state: paused !important;
+}
+
+/* 输入框UI样式：B站风格 */
+.danmu-input-container {
+  position: fixed !important;
+  bottom: 20px !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  display: flex !important;
+  gap: 10px !important;
+  align-items: center !important;
+  z-index: 2147483647 !important; /* 最高层级 */
+  background: rgba(0, 0, 0, 0.95) !important; /* 更不透明 */
+  padding: 12px 18px !important;
+  border-radius: 8px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.8) !important;
+  backdrop-filter: blur(10px) !important; /* 背景模糊 */
+  pointer-events: auto !important;
+}
+
+.danmu-input {
+  width: 250px !important;
+  padding: 8px 12px !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  font-family: inherit !important;
+}
+
+.danmu-input:focus {
+  border-color: #fb7299 !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+}
+
+.danmu-type-select,
+.danmu-color-select {
+  padding: 8px 12px !important;
+  border: 2px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  outline: none !important;
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  cursor: pointer !important;
+}
+
+.danmu-color-select option {
+  background: rgba(0, 0, 0, 0.9) !important;
+  color: inherit !important;
+}
+
+.danmu-send-btn {
+  padding: 8px 20px !important;
+  background: #fb7299 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.danmu-send-btn:hover {
+  background: #ff85ad !important;
+}
+
+.danmu-clear-btn {
+  padding: 8px 16px !important;
+  background: #ff4444 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.danmu-clear-btn:hover {
+  background: #cc3333 !important;
+}
+
+.danmu-test-btn {
+  padding: 8px 16px !important;
+  background: #00a1d6 !important;
+  color: #fff !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 14px !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.danmu-test-btn:hover {
+  background: #0081b8 !important;
+}

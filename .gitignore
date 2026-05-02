@@ -1,0 +1,11 @@
+# 忽略临时文件
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 忽略node_modules（如果后续用构建工具）
+node_modules/
+
+# 忽略构建产物（如果后续有src目录）
+dist/*.map
